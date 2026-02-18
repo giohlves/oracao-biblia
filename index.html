@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caminhar com Fé</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --creme: #F7F4EF;
+            --verde: #7A9E7E;
+            --dourado: #C8A96A;
+            --marrom: #4A3F35;
+            --branco: #FFFFFF;
+            --verde-claro: #B8D4BB;
+            --dourado-claro: #E8D5B0;
+            --marrom-claro: #8B7B6E;
+            --creme-escuro: #EDE8DF;
+            --sombra: rgba(74, 63, 53, 0.08);
+            --danger: #C0392B;
+            --danger-bg: #FDECEA;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--creme);
+            color: var(--marrom);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== SVG ICONS ===== */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon svg {
+            display: block;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--branco);
+            border-bottom: 1px solid var(--creme-escuro);
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px var(--sombra);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--marrom);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-mark {
+            color: var(--dourado);
+        }
+
+        .logo span {
+            color: var(--verde);
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 8px 18px;
+            border: 1.5px solid transparent;
+            border-radius: 30px;
+            font-family: 'Lato', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .25s;
+            background: transparent;
+            color: var(--marrom-claro);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-btn:hover {
+            background: var(--creme);
+            color: var(--marrom);
+        }
+
+        .nav-btn.active {
+            background: var(--verde);
+            color: var(--branco);
+            border-color: var(--verde);
+        }
+
+        .nav-btn.active svg path,
+        .nav-btn.active svg rect,
+        .nav-btn.active svg circle,
+        .nav-btn.active svg line,
+        .nav-btn.active svg polyline,
+        .nav-btn.active svg polygon {
+            stroke: var(--branco) !important;
+            fill: none !important;
+        }
+
+        /* ===== HEADER TOOLS ===== */
+        .header-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-btn {
+            width: 34px;
+            height: 34px;
+            border: 1.5px solid var(--creme-escuro);
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--marrom-claro);
+            transition: all .2s;
+        }
+
+        .tool-btn:hover {
+            background: var(--creme-escuro);
+            color: var(--marrom);
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            padding: 36px 32px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 400;
+            color: var(--marrom);
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--marrom-claro);
+            letter-spacing: .5px;
+            margin-bottom: 32px;
+        }
+
+        .date-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-style: italic;
+            color: var(--dourado);
+        }
+
+        .sub-tab {
+            padding: 10px 24px;
+            border: none;
+            background: none;
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--marrom-claro);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .sub-tab.active {
+            color: var(--verde);
+            border-bottom-color: var(--verde);
+        }
+
+        .sub-tab:hover:not(.active) {
+            color: var(--marrom);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--branco);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px var(--sombra);
+            border: 1px solid var(--creme-escuro);
+            transition: box-shadow .2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 20px rgba(74, 63, 53, .12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--marrom);
+            flex: 1;
+        }
+
+        .card-date {
+            font-size: 11px;
+            color: var(--marrom-claro);
+            letter-spacing: .5px;
+            white-space: nowrap;
+            padding-top: 4px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        /* ===== ICON BUTTONS ===== */
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--creme);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s;
+            color: var(--marrom-claro);
+        }
+
+        .btn-icon:hover {
+            background: var(--creme-escuro);
+        }
+
+        .btn-icon.danger:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .btn-icon svg {
+            pointer-events: none;
+        }
+
+        .btn-icon svg path,
+        .btn-icon svg line,
+        .btn-icon svg polyline,
+        .btn-icon svg rect,
+        .btn-icon svg circle {
+            stroke: currentColor;
+        }
+
+        /* ===== SUBTOPICS LIST ===== */
+        .subtopics-list {
+            margin-top: 12px;
+            border-top: 1px solid var(--creme-escuro);
+            padding-top: 8px;
+        }
+
+        .subtopic-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 8px;
+            border-radius: 8px;
+            transition: background .15s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .subtopic-row:hover {
+            background: var(--creme);
+            border-bottom-color: var(--creme-escuro);
+        }
+
+        .subtopic-check {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--verde);
+            border-radius: 5px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s;
+            background: transparent;
+            position: relative;
+        }
+
+        .subtopic-check.checked {
+            background: var(--verde);
+            border-color: var(--verde);
+        }
+
+        .subtopic-check.checked::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 9px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+            top: 2px;
+            left: 5px;
+        }
+
+        .subtopic-text {
+            font-size: 14px;
+            color: var(--marrom);
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .subtopic-text.done {
+            text-decoration: line-through;
+            color: var(--marrom-claro);
+            opacity: .7;
+        }
+
+        .sub-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .sub-actions .btn-icon {
+            width: 28px;
+            height: 28px;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .sub-actions .btn-icon svg {
+            pointer-events: none;
+        }
+
+        .sub-actions .btn-icon:hover {
+            background: var(--creme-escuro);
+            border-color: var(--creme-escuro);
+        }
+
+        .sub-actions .btn-icon.danger:hover {
+            background: var(--danger-bg);
+            border-color: #F5C6C6;
+            color: var(--danger);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-add {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border: 1.5px dashed var(--verde);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--verde);
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: all .2s;
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn-add:hover {
+            background: rgba(122, 158, 126, .08);
+            border-style: solid;
+        }
+
+        .btn-primary {
+            padding: 10px 26px;
+            background: var(--verde);
+            color: var(--branco);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: background .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-primary:hover {
+            background: #6A8E6E;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--marrom-claro);
+            border: 1.5px solid var(--creme-escuro);
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--marrom-claro);
+            color: var(--marrom);
+        }
+
+        .btn-danger {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--danger);
+            border: 1.5px solid #F5C6C6;
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-bg);
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-wrap {
+            margin-top: 14px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--marrom-claro);
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-bg {
+            background: var(--creme-escuro);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--verde), var(--dourado));
+            transition: width .4s ease;
+        }
+
+        /* ===== BADGE ===== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .badge-green {
+            background: rgba(122, 158, 126, .15);
+            color: var(--verde);
+        }
+
+        .badge-gold {
+            background: rgba(200, 169, 106, .15);
+            color: #A07E3A;
+        }
+
+        .badge-done {
+            background: rgba(122, 158, 126, .2);
+            color: var(--verde);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 63, 53, .38);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn .2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .modal {
+            background: var(--branco);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(74, 63, 53, .2);
+            animation: modalIn .25s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: translateY(18px);
+                opacity: 0
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1
+            }
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--marrom);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--marrom-claro);
+            margin-bottom: 6px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1.5px solid var(--creme-escuro);
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            color: var(--marrom);
+            background: var(--creme);
+            transition: border-color .2s;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--verde);
+            background: var(--branco);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 72px;
+        }
+
+        .sub-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .sub-input-row .form-input {
+            margin-bottom: 0;
+        }
+
+        .subtopic-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .subtopic-tag {
+            background: var(--creme);
+            border: 1px solid var(--creme-escuro);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: var(--marrom);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .subtopic-tag button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--marrom-claro);
+            font-size: 15px;
+            line-height: 1;
+            padding: 0;
+            transition: color .15s;
+        }
+
+        .subtopic-tag button:hover {
+            color: var(--danger);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* ===== BIBLE - STATS ===== */
+        .reading-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            border: 1px solid var(--creme-escuro);
+            box-shadow: 0 2px 8px var(--sombra);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--verde);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--marrom-claro);
+        }
+
+        /* ===== BIBLE - FILTER ===== */
+        .bible-filter {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 7px 16px;
+            border: 1.5px solid var(--creme-escuro);
+            border-radius: 20px;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            color: var(--marrom-claro);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .filter-btn.active {
+            background: var(--marrom);
+            color: var(--branco);
+            border-color: var(--marrom);
+        }
+
+        /* ===== BIBLE - DAY ITEM ===== */
+        .bible-day {
+            background: var(--branco);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid var(--creme-escuro);
+            overflow: hidden;
+            transition: box-shadow .2s;
+        }
+
+        .bible-day:hover {
+            box-shadow: 0 4px 16px var(--sombra);
+        }
+
+        .bible-day.completed {
+            border-color: var(--verde-claro);
+            background: rgba(184, 212, 187, .06);
+        }
+
+        .bible-day-header {
+            display: flex;
+            align-items: center;
+            padding: 13px 16px;
+            gap: 13px;
+        }
+
+        .day-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--verde);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all .2s;
+            background: transparent;
+        }
+
+        .day-checkbox.checked {
+            background: var(--verde);
+            border-color: var(--verde);
+        }
+
+        .day-checkbox.checked::after {
+            content: '';
+            display: block;
+            width: 5px;
+            height: 10px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+
+        .day-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dourado);
+            min-width: 48px;
+        }
+
+        .day-reading {
+            flex: 1;
+            font-size: 14px;
+            color: var(--marrom);
+            cursor: pointer;
+        }
+
+        .day-reading:hover {
+            color: var(--verde);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .day-reading.done-text {
+            text-decoration: line-through;
+            color: var(--marrom-claro);
+            cursor: pointer;
+        }
+
+        .day-reading.done-text:hover {
+            color: var(--verde);
+            text-decoration: line-through;
+        }
+
+        .btn-read {
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            border: 1.5px solid var(--verde);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--verde);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-read:hover {
+            background: var(--verde);
+            color: var(--branco);
+        }
+
+        /* ===== BIBLE READER SCREEN ===== */
+        .reader-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--creme);
+            z-index: 300;
+            overflow-y: auto;
+            flex-direction: column;
+        }
+
+        .reader-screen.open {
+            display: flex;
+        }
+
+        .reader-header {
+            background: var(--branco);
+            border-bottom: 1px solid var(--creme-escuro);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px var(--sombra);
+        }
+
+        .reader-back {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border: 1.5px solid var(--creme-escuro);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--marrom-claro);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .reader-back:hover {
+            border-color: var(--marrom);
+            color: var(--marrom);
+            background: var(--creme);
+        }
+
+        .reader-day-info {
+            flex: 1;
+        }
+
+        .reader-day-num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--dourado);
+            margin-bottom: 2px;
+        }
+
+        .reader-day-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--marrom);
+        }
+
+        .reader-content {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 48px 32px 80px;
+        }
+
+        .reader-verse-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--creme-escuro);
+        }
+
+        .reader-verse-header .verse-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: var(--marrom);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .reader-verse-header .verse-ref {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--dourado);
+        }
+
+        .reader-section {
+            margin-bottom: 40px;
+        }
+
+        .reader-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--marrom);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid var(--dourado-claro);
+        }
+
+        .reader-paragraph {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--marrom);
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .reader-verse {
+            margin-bottom: 14px;
+        }
+
+        .reader-verse-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--dourado);
+            vertical-align: super;
+            margin-right: 4px;
+        }
+
+        .reader-verse-text {
+            font-size: 15.5px;
+            line-height: 1.85;
+            color: var(--marrom);
+            font-weight: 300;
+        }
+
+        .reader-notice {
+            background: var(--dourado-claro);
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-size: 13px;
+            color: var(--marrom);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .reader-notice strong {
+            font-weight: 700;
+        }
+
+        .reader-complete-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            background: var(--verde);
+            color: var(--branco);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: background .2s;
+            margin-top: 32px;
+        }
+
+        .reader-complete-btn:hover {
+            background: #6A8E6E;
+        }
+
+        .reader-complete-btn.already-done {
+            background: transparent;
+            color: var(--verde);
+            border: 2px solid var(--verde);
+        }
+
+        .reader-complete-btn.already-done:hover {
+            background: rgba(122, 158, 126, .08);
+        }
+
+        /* ===== VERSE BANNER ===== */
+        .verse-banner {
+            background: linear-gradient(135deg, rgba(200, 169, 106, .1), rgba(122, 158, 126, .1));
+            border: 1px solid var(--dourado-claro);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .verse-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-style: italic;
+            color: var(--marrom);
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+
+        .verse-ref {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--dourado);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--marrom-claro);
+        }
+
+        .empty-icon {
+            margin: 0 auto 16px;
+            opacity: .5;
+        }
+
+        .empty-state h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: var(--marrom);
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            animation: fadeIn .2s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== DATA MANAGEMENT ===== */
+        .data-section {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid var(--creme-escuro);
+        }
+
+        .data-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--marrom-claro);
+            margin-bottom: 16px;
+        }
+
+        .data-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 22px;
+            border-top: 1px solid var(--creme-escuro);
+            font-size: 12px;
+            color: var(--marrom-claro);
+            letter-spacing: .5px;
+            background: var(--branco);
+        }
+
+        footer span {
+            color: var(--dourado);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        @media(max-width:640px) {
+            header {
+                padding: 14px 16px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            main {
+                padding: 24px 16px;
+            }
+
+            .reading-stats {
+                gap: 8px;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .reader-content {
+                padding: 32px 20px 60px;
+            }
+
+            .reader-header {
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SVG ICON DEFS ===== -->
+    <svg style="display:none">
+        <defs>
+            <!-- dove / prayer -->
+            <symbol id="ico-oracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </symbol>
+            <!-- book -->
+            <symbol id="ico-biblia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </symbol>
+            <!-- edit pencil -->
+            <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </symbol>
+            <!-- trash -->
+            <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+            </symbol>
+            <!-- plus -->
+            <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </symbol>
+            <!-- arrow left -->
+            <symbol id="ico-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+            </symbol>
+            <!-- check circle -->
+            <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+            </symbol>
+            <!-- bookmark -->
+            <symbol id="ico-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </symbol>
+            <!-- target / purpose -->
+            <symbol id="ico-purpose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+            </symbol>
+            <!-- download / export -->
+            <symbol id="ico-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+            </symbol>
+            <!-- upload / import -->
+            <symbol id="ico-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+            </symbol>
+            <!-- reset -->
+            <symbol id="ico-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 .49-3.5" />
+            </symbol>
+            <!-- open book read -->
+            <symbol id="ico-read" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="logo-mark">
+                <path d="M12 2L12 22M2 12L22 12" stroke="#C8A96A" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="12" cy="12" r="3" fill="#C8A96A" />
+            </svg>
+            Caminhar com <span>Fé</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <nav>
+                <button class="nav-btn active" id="nav-oracao" onclick="showPage('oracao',this)">
+                    <svg width="15" height="15">
+                        <use href="#ico-oracao" />
+                    </svg>Oração
+                </button>
+                <button class="nav-btn" id="nav-biblia" onclick="showPage('biblia',this)">
+                    <svg width="15" height="15">
+                        <use href="#ico-biblia" />
+                    </svg>Bíblia
+                </button>
+            </nav>
+            <div class="header-tools">
+                <button class="tool-btn" title="Exportar dados" onclick="exportData()">
+                    <svg width="15" height="15">
+                        <use href="#ico-export" />
+                    </svg>
+                </button>
+                <button class="tool-btn" title="Importar dados"
+                    onclick="document.getElementById('import-file').click()">
+                    <svg width="15" height="15">
+                        <use href="#ico-import" />
+                    </svg>
+                </button>
+                <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main>
+
+        <!-- PAGE: ORAÇÃO -->
+        <div class="page active" id="page-oracao">
+            <div
+                style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
+                <h1 class="section-title">Oração</h1>
+                <div class="date-display" id="today-date"></div>
+            </div>
+            <p class="section-subtitle">Leve seus pedidos ao Senhor com confiança e gratidão.</p>
+
+            <div id="lista-hoje"></div>
+            <button class="btn-add" onclick="openModal('new-oracao')">
+                <svg width="16" height="16">
+                    <use href="#ico-plus" />
+                </svg>Nova Oração
+            </button>
+
+            <!-- Data management -->
+            <div class="data-section">
+                <div class="data-section-title">Gerenciar Dados</div>
+                <div class="data-actions">
+                    <button class="btn-secondary" onclick="exportData()"
+                        style="display:flex;align-items:center;gap:7px;">
+                        <svg width="14" height="14">
+                            <use href="#ico-export" />
+                        </svg>Exportar
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('import-file').click()"
+                        style="display:flex;align-items:center;gap:7px;">
+                        <svg width="14" height="14">
+                            <use href="#ico-import" />
+                        </svg>Importar
+                    </button>
+                    <button class="btn-danger" onclick="confirmReset()"
+                        style="display:flex;align-items:center;gap:7px;">
+                        <svg width="14" height="14">
+                            <use href="#ico-reset" />
+                        </svg>Redefinir tudo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: BÍBLIA -->
+        <div class="page" id="page-biblia">
+            <h1 class="section-title">Leitura Bíblica</h1>
+            <p class="section-subtitle">Plano de leitura da Bíblia em 365 dias — um passo de fé por vez.</p>
+
+            <div class="verse-banner">
+                <p class="verse-text">"Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho."</p>
+                <div class="verse-ref">Salmos 119:105</div>
+            </div>
+
+            <div class="reading-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-concluidos">0</div>
+                    <div class="stat-label">Concluídos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-restantes">365</div>
+                    <div class="stat-label">Restantes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-percent">0%</div>
+                    <div class="stat-label">Progresso</div>
+                </div>
+            </div>
+
+            <div class="progress-wrap" style="margin-bottom:24px">
+                <div class="progress-label">
+                    <span>Progresso geral</span>
+                    <span id="progress-label-val">0 / 365 dias</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="global-progress" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="bible-filter">
+                <button class="filter-btn active" onclick="filterBible('todos',this)">Todos</button>
+                <button class="filter-btn" onclick="filterBible('pendentes',this)">A Ler</button>
+                <button class="filter-btn" onclick="filterBible('concluidos',this)">Concluídos</button>
+            </div>
+
+            <div id="bible-list"></div>
+        </div>
+
+    </main>
+
+    <!-- ===== BIBLE READER SCREEN ===== -->
+    <div class="reader-screen" id="reader-screen">
+        <div class="reader-header">
+            <button class="reader-back" onclick="closeReader()">
+                <svg width="15" height="15">
+                    <use href="#ico-back" />
+                </svg>Voltar
+            </button>
+            <div class="reader-day-info">
+                <div class="reader-day-num" id="reader-day-num">Dia 1</div>
+                <div class="reader-day-title" id="reader-day-title">Gênesis 1–3</div>
+            </div>
+            <div id="reader-check-btn-wrap"></div>
+        </div>
+        <div class="reader-content" id="reader-content"></div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        Criado por <span>Giovana Alves</span> &nbsp;·&nbsp; Com fé e propósito
+        <svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:middle;margin-left:4px" fill="none"
+            stroke="var(--verde)" stroke-width="2">
+            <path d="M12 2a7 7 0 0 0 0 14A7 7 0 0 0 12 2z" />
+            <path d="M12 8v4l3 3" />
+        </svg>
+    </footer>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Modal: Nova Oração -->
+    <div class="modal-overlay" id="modal-new-oracao">
+        <div class="modal">
+            <h2 class="modal-title">Nova Oração</h2>
+            <div class="form-group">
+                <label class="form-label">Título / Tópico Principal</label>
+                <input class="form-input" id="oracao-titulo" placeholder="Ex: Gratidão, Família, Saúde...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sub-tópicos</label>
+                <div class="sub-input-row">
+                    <input class="form-input" id="oracao-sub-input" placeholder="Adicione um sub-tópico..."
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();addTempSub('oracao')}">
+                    <button class="btn-primary" onclick="addTempSub('oracao')" style="padding:10px 14px;"><svg
+                            width="14" height="14">
+                            <use href="#ico-plus" />
+                        </svg></button>
+                </div>
+                <div class="subtopic-tags" id="oracao-sub-tags"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('new-oracao')">Cancelar</button>
+                <button class="btn-primary" onclick="saveOracao()"><svg width="14" height="14">
+                        <use href="#ico-check" />
+                    </svg>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Editar -->
+    <div class="modal-overlay" id="modal-edit">
+        <div class="modal">
+            <h2 class="modal-title" id="edit-modal-title">Editar</h2>
+            <div class="form-group">
+                <label class="form-label">Título</label>
+                <input class="form-input" id="edit-titulo">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sub-tópicos</label>
+                <div class="sub-input-row">
+                    <input class="form-input" id="edit-sub-input" placeholder="Adicionar sub-tópico..."
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();addEditSub()}">
+                    <button class="btn-primary" onclick="addEditSub()" style="padding:10px 14px;"><svg width="14"
+                            height="14">
+                            <use href="#ico-plus" />
+                        </svg></button>
+                </div>
+                <div class="subtopic-tags" id="edit-sub-tags"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('edit')">Cancelar</button>
+                <button class="btn-primary" onclick="saveEdit()"><svg width="14" height="14">
+                        <use href="#ico-check" />
+                    </svg>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Subtópico -->
+    <div class="modal-overlay" id="modal-edit-sub">
+        <div class="modal" style="max-width:420px">
+            <h2 class="modal-title">Editar Sub-tópico</h2>
+            <div class="form-group">
+                <label class="form-label">Texto</label>
+                <input class="form-input" id="edit-sub-text" onkeydown="if(event.key==='Enter'){saveEditSub()}">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('edit-sub')">Cancelar</button>
+                <button class="btn-primary" onclick="saveEditSub()"><svg width="14" height="14">
+                        <use href="#ico-check" />
+                    </svg>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Reset Confirm -->
+    <div class="modal-overlay" id="modal-reset">
+        <div class="modal" style="max-width:400px">
+            <h2 class="modal-title" style="color:var(--danger)">Redefinir todos os dados?</h2>
+            <p style="font-size:14px;color:var(--marrom-claro);line-height:1.6;margin-bottom:4px">Esta ação irá apagar
+                permanentemente todas as orações, propósitos e o progresso de leitura bíblica.</p>
+            <p style="font-size:13px;color:var(--marrom-claro)">Recomendamos exportar seus dados antes de continuar.</p>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('reset')">Cancelar</button>
+                <button class="btn-danger" onclick="resetAll()">Sim, redefinir tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmação genérica -->
+    <div class="modal-overlay" id="modal-confirm">
+        <div class="modal" style="max-width:380px">
+            <h2 class="modal-title" id="confirm-title" style="font-size:20px">Confirmar</h2>
+            <p id="confirm-msg" style="font-size:14px;color:var(--marrom-claro);line-height:1.6;margin-bottom:4px"></p>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('confirm')">Cancelar</button>
+                <button class="btn-danger" id="confirm-ok-btn">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== STORAGE =====
+        function getSt(k) { try { return JSON.parse(localStorage.getItem(k)) || [] } catch { return [] } }
+        function setSt(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { console.warn(e) } }
+
+        // ===== STATE =====
+        let oracoes = getSt('oracoes');
+        let bibleProgress = getSt('bibleProgress');
+        let subChecks = getSt('subChecks') || {};
+        if (!Array.isArray(subChecks)) subChecks = {};
+
+        let tempSubs = { oracao: [], edit: [] };
+        let editCtx = null;
+        let editSubCtx = null;
+
+        // ===== DATE =====
+        document.getElementById('today-date').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+        function fmtDate(d) { return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) }
+        function dateOnly(d) { const dt = new Date(d); return `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}` }
+
+        // ===== NAVIGATION =====
+        function showPage(p, btn) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('page-' + p).classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (p === 'biblia') renderBible();
+        }
+
+        // ===== MODAL =====
+        function openModal(name) {
+            if (name === 'new-oracao') {
+                tempSubs.oracao = [];
+                document.getElementById('oracao-titulo').value = '';
+                document.getElementById('oracao-sub-input').value = '';
+                renderTempTags('oracao');
+            }
+            document.getElementById('modal-' + name).classList.add('open');
+            setTimeout(() => {
+                const inp = document.querySelector('#modal-' + name + ' .form-input');
+                if (inp) inp.focus();
+            }, 100);
+        }
+        function closeModal(name) { document.getElementById('modal-' + name).classList.remove('open') }
+        document.querySelectorAll('.modal-overlay').forEach(el => {
+            el.addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open') });
+        });
+
+        // ===== TEMP SUBS =====
+        function addTempSub(type) {
+            const inp = document.getElementById(type + '-sub-input');
+            const v = inp.value.trim();
+            if (!v) return;
+            tempSubs[type].push(v);
+            inp.value = '';
+            renderTempTags(type);
+            inp.focus();
+        }
+        function renderTempTags(type) {
+            const c = document.getElementById(type + '-sub-tags');
+            c.innerHTML = tempSubs[type].map((t, i) => `
+    <span class="subtopic-tag">${esc(t)}
+      <button onclick="removeTempSub('${type}',${i})" title="Remover">&times;</button>
+    </span>`).join('');
+        }
+        function removeTempSub(type, i) { tempSubs[type].splice(i, 1); renderTempTags(type) }
+
+        // ===== SAVE ORACAO =====
+        function saveOracao() {
+            const titulo = document.getElementById('oracao-titulo').value.trim();
+            if (!titulo) { alert('Por favor, adicione um título.'); return }
+            const o = { id: Date.now(), titulo, subtopicos: [...tempSubs.oracao], data: new Date().toISOString() };
+            oracoes.unshift(o);
+            setSt('oracoes', oracoes);
+            closeModal('new-oracao');
+            renderOracoes();
+        }
+
+        // ===== CONFIRM HELPER =====
+        function askConfirm(title, msg, onOk) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            const btn = document.getElementById('confirm-ok-btn');
+            btn.onclick = function () { closeModal('confirm'); onOk(); };
+            document.getElementById('modal-confirm').classList.add('open');
+        }
+
+        // ===== DELETE =====
+        function deleteOracao(id) {
+            id = Number(id);
+            askConfirm('Excluir oração?', 'Esta ação não pode ser desfeita.', function () {
+                oracoes = oracoes.filter(o => Number(o.id) !== id);
+                setSt('oracoes', oracoes);
+                renderOracoes();
+            });
+        }
+        // ===== EDIT ITEM =====
+        function openEdit(type, id) {
+            id = Number(id);
+            editCtx = { type, id };
+            const item = oracoes.find(o => Number(o.id) === id);
+            if (!item) return;
+            tempSubs.edit = [...(item.subtopicos || [])];
+            document.getElementById('edit-modal-title').textContent = 'Editar Oração';
+            document.getElementById('edit-titulo').value = item.titulo;
+            document.getElementById('edit-sub-input').value = '';
+            renderEditTags();
+            document.getElementById('modal-edit').classList.add('open');
+        }
+        function addEditSub() {
+            const inp = document.getElementById('edit-sub-input');
+            const v = inp.value.trim();
+            if (!v) return;
+            tempSubs.edit.push(v);
+            inp.value = '';
+            renderEditTags();
+            inp.focus();
+        }
+        function renderEditTags() {
+            const c = document.getElementById('edit-sub-tags');
+            c.innerHTML = tempSubs.edit.map((t, i) => `
+    <span class="subtopic-tag">${esc(t)}
+      <button onclick="removeEditTag(${i})">&times;</button>
+    </span>`).join('');
+        }
+        function removeEditTag(i) { tempSubs.edit.splice(i, 1); renderEditTags() }
+        function saveEdit() {
+            const titulo = document.getElementById('edit-titulo').value.trim();
+            if (!titulo) { alert('Por favor, adicione um título.'); return }
+            const o = oracoes.find(x => Number(x.id) === Number(editCtx.id));
+            if (o) { o.titulo = titulo; o.subtopicos = [...tempSubs.edit]; }
+            setSt('oracoes', oracoes);
+            closeModal('edit');
+            renderOracoes();
+        }
+
+        // ===== EDIT SUBTÓPICO =====
+        function openEditSub(type, itemId, subIdx) {
+            itemId = Number(itemId);
+            subIdx = Number(subIdx);
+            const item = oracoes.find(o => Number(o.id) === itemId);
+            if (!item) return;
+            editSubCtx = { type, itemId, subIdx };
+            document.getElementById('edit-sub-text').value = item.subtopicos[subIdx] || '';
+            document.getElementById('modal-edit-sub').classList.add('open');
+            setTimeout(() => document.getElementById('edit-sub-text').focus(), 100);
+        }
+        function saveEditSub() {
+            const val = document.getElementById('edit-sub-text').value.trim();
+            if (!val) { alert('Por favor, insira um texto.'); return }
+            const { itemId, subIdx } = editSubCtx;
+            const o = oracoes.find(x => Number(x.id) === Number(itemId));
+            if (o) o.subtopicos[subIdx] = val;
+            setSt('oracoes', oracoes);
+            closeModal('edit-sub');
+            renderOracoes();
+        }
+        function deleteSubtopico(type, itemId, subIdx) {
+            itemId = Number(itemId);
+            subIdx = Number(subIdx);
+            askConfirm('Excluir sub-tópico?', 'Esta ação não pode ser desfeita.', function () {
+                const o = oracoes.find(x => Number(x.id) === itemId);
+                if (o) o.subtopicos.splice(subIdx, 1);
+                setSt('oracoes', oracoes);
+                renderOracoes();
+            });
+        }
+
+        // ===== SUBTOPIC CHECKBOX =====
+        function toggleSubCheck(type, itemId, subIdx) {
+            itemId = Number(itemId);
+            subIdx = Number(subIdx);
+            const key = `${type}-${itemId}-${subIdx}`;
+            subChecks[key] = !subChecks[key];
+            setSt('subChecks', subChecks);
+            renderOracoes();
+        }
+
+        // ===== RENDER SUBTOPICS =====
+        // SVG inline strings to avoid <use href> rendering issues in innerHTML contexts
+        const SVG_EDIT = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+        const SVG_TRASH = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+        function renderSubtopics(type, itemId, subtopicos) {
+            if (!subtopicos || !subtopicos.length) return '';
+            const rows = subtopicos.map((s, i) => {
+                const key = `${type}-${itemId}-${i}`;
+                const done = !!subChecks[key];
+                // Use data attributes + event delegation to avoid inline quote escaping issues
+                return `<div class="subtopic-row" data-type="${type}" data-id="${itemId}" data-idx="${i}">
+      <div class="subtopic-check${done ? ' checked' : ''}" onclick="toggleSubCheck('${type}',${itemId},${i})" title="${done ? 'Desmarcar' : 'Marcar como concluído'}"></div>
+      <span class="subtopic-text${done ? ' done' : ''}">${esc(s)}</span>
+      <div class="sub-actions">
+        <button class="btn-icon" title="Editar sub-tópico" onclick="openEditSub('${type}',${itemId},${i})">${SVG_EDIT}</button>
+        <button class="btn-icon danger" title="Apagar sub-tópico" onclick="deleteSubtopico('${type}',${itemId},${i})">${SVG_TRASH}</button>
+      </div>
+    </div>`;
+            }).join('');
+            return `<div class="subtopics-list">${rows}</div>`;
+        }
+
+        // ===== RENDER ORAÇÕES =====
+        function renderOracoes() {
+            const container = document.getElementById('lista-hoje');
+            if (!oracoes.length) {
+                container.innerHTML = `<div class="empty-state">
+      <div class="empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--marrom-claro)" stroke-width="1.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <h3>Nenhuma oração registrada</h3>
+      <p>Comece adicionando sua primeira oração do dia.</p>
+    </div>`;
+                return;
+            }
+            const grouped = {};
+            oracoes.forEach(o => { const d = dateOnly(o.data); if (!grouped[d]) grouped[d] = []; grouped[d].push(o); });
+            container.innerHTML = Object.entries(grouped).sort((a, b) => b[0].localeCompare(a[0])).map(([d, items]) => `
+    <div style="margin-bottom:24px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--marrom-claro);margin-bottom:10px;padding-left:2px">${fmtDate(d)}</div>
+      ${items.map(o => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${esc(o.titulo)}</div>
+            <div class="card-actions">
+              <button class="btn-icon" title="Editar" onclick="openEdit('oracao',${o.id})">${SVG_EDIT}</button>
+              <button class="btn-icon danger" title="Excluir" onclick="deleteOracao(${o.id})">${SVG_TRASH}</button>
+            </div>
+          </div>
+          ${renderSubtopics('oracao', o.id, o.subtopicos)}
+        </div>`).join('')}
+    </div>`).join('');
+        }
+
+        // ===== BIBLE PLAN =====
+        const BIBLE_PLAN = generateBiblePlan();
+
+        function generateBiblePlan() {
+            const plan = [
+                ["Gênesis 1-3"], ["Gênesis 4-7"], ["Gênesis 8-11"], ["Gênesis 12-15"],
+                ["Gênesis 16-18"], ["Gênesis 19-22"], ["Gênesis 23-26"], ["Gênesis 27-29"],
+                ["Gênesis 30-32"], ["Gênesis 33-36"], ["Gênesis 37-39"], ["Gênesis 40-42"],
+                ["Gênesis 43-46"], ["Gênesis 47-50"], ["Êxodo 1-3"], ["Êxodo 4-6"],
+                ["Êxodo 7-9"], ["Êxodo 10-12"], ["Êxodo 13-15"], ["Êxodo 16-18"],
+                ["Êxodo 19-21"], ["Êxodo 22-24"], ["Êxodo 25-27"], ["Êxodo 28-30"],
+                ["Êxodo 31-34"], ["Êxodo 35-37"], ["Êxodo 38-40"], ["Levítico 1-4"],
+                ["Levítico 5-7"], ["Levítico 8-10"], ["Levítico 11-13"],
+                ["Levítico 14-16"], ["Levítico 17-19"], ["Levítico 20-22"], ["Levítico 23-25"],
+                ["Levítico 26-27"], ["Números 1-3"], ["Números 4-6"], ["Números 7-9"],
+                ["Números 10-12"], ["Números 13-15"], ["Números 16-18"], ["Números 19-21"],
+                ["Números 22-24"], ["Números 25-27"], ["Números 28-30"], ["Números 31-33"],
+                ["Números 34-36"], ["Deuteronômio 1-3"], ["Deuteronômio 4-6"], ["Deuteronômio 7-9"],
+                ["Deuteronômio 10-12"], ["Deuteronômio 13-15"], ["Deuteronômio 16-18"], ["Deuteronômio 19-21"],
+                ["Deuteronômio 22-25"], ["Deuteronômio 26-28"], ["Deuteronômio 29-31"], ["Deuteronômio 32-34"],
+                ["Josué 1-3"], ["Josué 4-6"], ["Josué 7-9"], ["Josué 10-12"],
+                ["Josué 13-15"], ["Josué 16-18"], ["Josué 19-21"], ["Josué 22-24"],
+                ["Juízes 1-3"], ["Juízes 4-6"], ["Juízes 7-9"], ["Juízes 10-12"],
+                ["Juízes 13-15"], ["Juízes 16-18"], ["Juízes 19-21"], ["Rute 1-4"],
+                ["1 Samuel 1-3"], ["1 Samuel 4-6"], ["1 Samuel 7-9"], ["1 Samuel 10-12"],
+                ["1 Samuel 13-15"], ["1 Samuel 16-18"], ["1 Samuel 19-21"], ["1 Samuel 22-24"],
+                ["1 Samuel 25-27"], ["1 Samuel 28-31"], ["2 Samuel 1-3"], ["2 Samuel 4-7"],
+                ["2 Samuel 8-10"], ["2 Samuel 11-13"], ["2 Samuel 14-16"],
+                ["2 Samuel 17-19"], ["2 Samuel 20-22"], ["2 Samuel 23-24"], ["1 Reis 1-3"],
+                ["1 Reis 4-6"], ["1 Reis 7-9"], ["1 Reis 10-12"], ["1 Reis 13-15"],
+                ["1 Reis 16-18"], ["1 Reis 19-22"], ["2 Reis 1-3"], ["2 Reis 4-6"],
+                ["2 Reis 7-9"], ["2 Reis 10-12"], ["2 Reis 13-15"], ["2 Reis 16-18"],
+                ["2 Reis 19-21"], ["2 Reis 22-25"], ["1 Crônicas 1-3"], ["1 Crônicas 4-6"],
+                ["1 Crônicas 7-9"], ["1 Crônicas 10-12"], ["1 Crônicas 13-15"], ["1 Crônicas 16-18"],
+                ["1 Crônicas 19-21"], ["1 Crônicas 22-24"], ["1 Crônicas 25-27"], ["1 Crônicas 28-29"],
+                ["2 Crônicas 1-3"], ["2 Crônicas 4-6"],
+                ["2 Crônicas 7-9"], ["2 Crônicas 10-12"], ["2 Crônicas 13-16"], ["2 Crônicas 17-19"],
+                ["2 Crônicas 20-22"], ["2 Crônicas 23-25"], ["2 Crônicas 26-28"], ["2 Crônicas 29-31"],
+                ["2 Crônicas 32-34"], ["2 Crônicas 35-36"], ["Esdras 1-4"], ["Esdras 5-7"],
+                ["Esdras 8-10"], ["Neemias 1-3"], ["Neemias 4-6"], ["Neemias 7-9"],
+                ["Neemias 10-13"], ["Ester 1-5"], ["Ester 6-10"], ["Jó 1-4"],
+                ["Jó 5-8"], ["Jó 9-12"], ["Jó 13-16"], ["Jó 17-20"],
+                ["Jó 21-24"], ["Jó 25-28"], ["Jó 29-32"], ["Jó 33-36"],
+                ["Jó 37-39"], ["Jó 40-42"], ["Salmos 1-8"],
+                ["Salmos 9-17"], ["Salmos 18-21"], ["Salmos 22-27"], ["Salmos 28-34"],
+                ["Salmos 35-39"], ["Salmos 40-46"], ["Salmos 47-54"], ["Salmos 55-61"],
+                ["Salmos 62-68"], ["Salmos 69-73"], ["Salmos 74-78"], ["Salmos 79-85"],
+                ["Salmos 86-90"], ["Salmos 91-98"], ["Salmos 99-104"], ["Salmos 105-108"],
+                ["Salmos 109-115"], ["Salmos 116-119:48"], ["Salmos 119:49-128"], ["Salmos 129-135"],
+                ["Salmos 136-141"], ["Salmos 142-150"], ["Provérbios 1-4"], ["Provérbios 5-9"],
+                ["Provérbios 10-14"], ["Provérbios 15-18"], ["Provérbios 19-22"], ["Provérbios 23-26"],
+                ["Provérbios 27-31"], ["Eclesiastes 1-6"],
+                ["Eclesiastes 7-12"], ["Cantares 1-8"], ["Isaías 1-4"], ["Isaías 5-8"],
+                ["Isaías 9-12"], ["Isaías 13-16"], ["Isaías 17-21"], ["Isaías 22-25"],
+                ["Isaías 26-29"], ["Isaías 30-33"], ["Isaías 34-37"], ["Isaías 38-41"],
+                ["Isaías 42-45"], ["Isaías 46-49"], ["Isaías 50-53"], ["Isaías 54-58"],
+                ["Isaías 59-63"], ["Isaías 64-66"], ["Jeremias 1-3"], ["Jeremias 4-6"],
+                ["Jeremias 7-9"], ["Jeremias 10-12"], ["Jeremias 13-15"], ["Jeremias 16-18"],
+                ["Jeremias 19-21"], ["Jeremias 22-24"], ["Jeremias 25-27"], ["Jeremias 28-30"],
+                ["Jeremias 31-33"], ["Jeremias 34-36"], ["Jeremias 37-39"],
+                ["Jeremias 40-43"], ["Jeremias 44-46"], ["Jeremias 47-49"], ["Jeremias 50-52"],
+                ["Lamentações 1-5"], ["Ezequiel 1-4"], ["Ezequiel 5-8"], ["Ezequiel 9-12"],
+                ["Ezequiel 13-16"], ["Ezequiel 17-20"], ["Ezequiel 21-24"], ["Ezequiel 25-28"],
+                ["Ezequiel 29-32"], ["Ezequiel 33-36"], ["Ezequiel 37-40"], ["Ezequiel 41-44"],
+                ["Ezequiel 45-48"], ["Daniel 1-3"], ["Daniel 4-6"], ["Daniel 7-9"],
+                ["Daniel 10-12"], ["Oséias 1-7"], ["Oséias 8-14"], ["Joel 1-3"],
+                ["Amós 1-5"], ["Amós 6-9"], ["Obadias, Jonas 1-4"], ["Miquéias 1-7"],
+                ["Naum 1-3"], ["Habacuque 1-3"], ["Sofonias, Ageu"],
+                ["Zacarias 1-7"], ["Zacarias 8-14"], ["Malaquias 1-4"], ["Mateus 1-4"],
+                ["Mateus 5-7"], ["Mateus 8-10"], ["Mateus 11-13"], ["Mateus 14-16"],
+                ["Mateus 17-19"], ["Mateus 20-22"], ["Mateus 23-25"], ["Mateus 26-28"],
+                ["Marcos 1-3"], ["Marcos 4-6"], ["Marcos 7-9"], ["Marcos 10-12"],
+                ["Marcos 13-16"], ["Lucas 1-3"], ["Lucas 4-6"], ["Lucas 7-9"],
+                ["Lucas 10-12"], ["Lucas 13-16"], ["Lucas 17-19"], ["Lucas 20-22"],
+                ["Lucas 23-24"], ["João 1-3"], ["João 4-6"], ["João 7-9"],
+                ["João 10-12"], ["João 13-15"],
+                ["João 16-18"], ["João 19-21"], ["Atos 1-3"], ["Atos 4-6"],
+                ["Atos 7-9"], ["Atos 10-12"], ["Atos 13-15"], ["Atos 16-18"],
+                ["Atos 19-21"], ["Atos 22-24"], ["Atos 25-28"], ["Romanos 1-3"],
+                ["Romanos 4-7"], ["Romanos 8-10"], ["Romanos 11-13"], ["Romanos 14-16"],
+                ["1 Coríntios 1-4"], ["1 Coríntios 5-8"], ["1 Coríntios 9-12"], ["1 Coríntios 13-16"],
+                ["2 Coríntios 1-5"], ["2 Coríntios 6-9"], ["2 Coríntios 10-13"], ["Gálatas 1-6"],
+                ["Efésios 1-6"], ["Filipenses 1-4"], ["Colossenses 1-4"], ["1 Tessalonicenses 1-5"],
+                ["2 Tessalonicenses, 1 Timóteo 1-3"], ["1 Timóteo 4-6"], ["2 Timóteo 1-4"],
+                ["Tito, Filemom"], ["Hebreus 1-4"], ["Hebreus 5-8"], ["Hebreus 9-11"],
+                ["Hebreus 12-13"], ["Tiago 1-5"], ["1 Pedro 1-5"], ["2 Pedro 1-3"],
+                ["1 João 1-5"], ["2 João, 3 João, Judas"], ["Apocalipse 1-3"], ["Apocalipse 4-7"],
+                ["Apocalipse 8-11"], ["Apocalipse 12-14"], ["Apocalipse 15-18"], ["Apocalipse 19-22"],
+            ];
+            while (plan.length < 365) plan.push([`Revisão Livre — Dia ${plan.length + 1}`]);
+            return plan.slice(0, 365);
+        }
+
+        let bibleFilter = 'todos';
+        function filterBible(f, btn) {
+            bibleFilter = f;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderBible();
+        }
+
+        function renderBible() {
+            const container = document.getElementById('bible-list');
+            const done = bibleProgress;
+            const totalDone = done.length;
+            const pct = Math.round((totalDone / 365) * 100);
+            document.getElementById('stat-concluidos').textContent = totalDone;
+            document.getElementById('stat-restantes').textContent = 365 - totalDone;
+            document.getElementById('stat-percent').textContent = pct + '%';
+            document.getElementById('global-progress').style.width = pct + '%';
+            document.getElementById('progress-label-val').textContent = `${totalDone} / 365 dias`;
+
+            let days = BIBLE_PLAN.map((r, i) => ({ day: i + 1, reading: r[0], done: done.includes(i) }));
+            if (bibleFilter === 'pendentes') days = days.filter(d => !d.done);
+            if (bibleFilter === 'concluidos') days = days.filter(d => d.done);
+
+            if (!days.length) {
+                container.innerHTML = `<div class="empty-state">
+      <div class="empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--marrom-claro)" stroke-width="1.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <h3>Nenhum dia encontrado</h3>
+      <p>Ajuste o filtro para ver os dias disponíveis.</p>
+    </div>`;
+                return;
+            }
+
+            container.innerHTML = days.map(d => `
+    <div class="bible-day${d.done ? ' completed' : ''}" id="bday-${d.day}">
+      <div class="bible-day-header">
+        <div class="day-checkbox${d.done ? ' checked' : ''}" onclick="toggleDay(${d.day - 1})"></div>
+        <div class="day-number">Dia ${d.day}</div>
+        <div class="day-reading${d.done ? ' done-text' : ''}" onclick="openReader(${d.day - 1})">${esc(d.reading)}</div>
+        <button class="btn-read" onclick="openReader(${d.day - 1})">
+          <svg width="12" height="12"><use href="#ico-read"/></svg>Ler
+        </button>
+      </div>
+    </div>`).join('');
+        }
+
+        function toggleDay(index) {
+            if (bibleProgress.includes(index)) bibleProgress = bibleProgress.filter(i => i !== index);
+            else bibleProgress.push(index);
+            setSt('bibleProgress', bibleProgress);
+            renderBible();
+        }
+
+        // ===== BIBLE READER =====
+        function openReader(index) {
+            const reading = BIBLE_PLAN[index][0];
+            const day = index + 1;
+            const isDone = bibleProgress.includes(index);
+
+            document.getElementById('reader-day-num').textContent = `Dia ${day}`;
+            document.getElementById('reader-day-title').textContent = reading;
+
+            // complete button
+            const btnWrap = document.getElementById('reader-check-btn-wrap');
+            btnWrap.innerHTML = `<button class="btn-read${isDone ? ' active' : ''}" onclick="toggleDayFromReader(${index})" id="reader-toggle-btn" style="padding:8px 16px;font-size:12px;">
+    ${isDone
+                    ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Concluído'
+                    : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Marcar como lido'
+                }
+  </button>`;
+
+            document.getElementById('reader-content').innerHTML = buildReaderContent(index, reading);
+            document.getElementById('reader-screen').classList.add('open');
+            document.getElementById('reader-screen').scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function toggleDayFromReader(index) {
+            toggleDay(index);
+            // update button
+            const isDone = bibleProgress.includes(index);
+            const btn = document.getElementById('reader-toggle-btn');
+            if (btn) {
+                btn.innerHTML = isDone
+                    ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Concluído'
+                    : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Marcar como lido';
+            }
+        }
+
+        function closeReader() {
+            document.getElementById('reader-screen').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function buildReaderContent(index, reading) {
+            // Guide-style reading page
+            const passages = getBiblePassageGuide(index, reading);
+            const day = index + 1;
+            return `
+    <div class="reader-verse-header">
+      <div class="verse-text">"A palavra de Deus é viva e eficaz, e mais penetrante do que qualquer espada de dois gumes."</div>
+      <div class="verse-ref">Hebreus 4:12</div>
+    </div>
+    <div class="reader-notice">
+      <strong>Sobre esta página de leitura:</strong> Este guia apresenta uma introdução contextual e pontos de reflexão para a leitura de <em>${esc(reading)}</em>. O texto bíblico completo pode ser lido em sua Bíblia impressa ou em aplicativos como YouVersion, BibleGateway ou A Bíblia App.
+    </div>
+    ${passages}
+    <button class="reader-complete-btn${bibleProgress.includes(index) ? ' already-done' : ''}" onclick="toggleDayFromReader(${index})">
+      ${bibleProgress.includes(index)
+                    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Leitura concluída — clique para desmarcar'
+                    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Concluir leitura de hoje'}
+    </button>`;
+        }
+
+        function getBiblePassageGuide(index, reading) {
+            // Structured context guide for each reading
+            const guides = {
+                0: { title: "A Criação e a Queda", intro: "O livro de Gênesis nos apresenta os fundamentos da fé: a criação do universo por Deus, a dignidade do ser humano feito à sua imagem, e a entrada do pecado no mundo. Estes capítulos respondem às perguntas mais profundas: De onde viemos? Por que existe o mal? Qual é o nosso propósito?", pontos: ["Deus criou o mundo e viu que era 'muito bom' — reflita sobre o valor da criação", "O ser humano foi criado à imagem de Deus (imago Dei), o que isso significa para sua dignidade", "A desobediência de Adão e Eva trouxe consequências, mas Deus já prometeu redenção (Gn 3:15)"] },
+                1: { title: "As Primeiras Gerações", intro: "Gênesis continua narrando as gerações após Adão: o assassinato de Abel por Caim, o crescimento da humanidade, e o surgimento de Noé. Vemos o contraste entre a maldade humana crescente e a graça de Deus em preservar uma família fiel.", pontos: ["Caim e Abel: a seriedade da adoração sincera a Deus", "A linha de Set: uma linhagem que buscava a Deus", "Noé encontrou graça aos olhos do Senhor — a fé em meio à corrupção"] },
+                13: { title: "José no Egito", intro: "Gênesis se encerra com a bela narrativa de José, que foi vendido pelos próprios irmãos mas se tornou um instrumento de salvação. É uma das histórias mais ricas da Bíblia sobre providência divina, perdão e redenção.", pontos: ["A providência de Deus age mesmo através do sofrimento e da traição", "José perdoa os irmãos — um reflexo do perdão divino", "'Vós intentastes o mal contra mim, porém Deus o tornou em bem' (Gn 50:20)"] },
+                14: { title: "O Início do Êxodo", intro: "Com o livro do Êxodo, entramos em uma das narrativas mais poderosas da Bíblia: a libertação de Israel da escravidão no Egito. Moisés é chamado por Deus em meio a uma sarça ardente, recebendo a missão de libertar seu povo.", pontos: ["O clamor do povo oprimido chega até Deus — Ele ouve e age", "Moisés e a sarça ardente: Deus se revela como 'Eu Sou o que Sou'", "A resistência de Moisés e a paciência de Deus ao equipar seus servos"] },
+            };
+
+            const guide = guides[index] || null;
+
+            // Generate generic guide based on book name
+            const bookName = reading.split(' ')[0] === 'Salmos' ? 'Salmos' :
+                reading.split(' ')[0] === 'Provérbios' ? 'Provérbios' :
+                    reading.includes('João') ? 'João' :
+                        reading.split(/[ ,]/)[0];
+
+            const genericGuides = {
+                'Salmos': {
+                    intro: `Os Salmos são a coleção de louvor, lamento e sabedoria de Israel. Cada salmo é uma oração — de alegria ou dor, confiança ou dúvida — que nos ensina a levar toda emoção humana diante de Deus.`,
+                    pontos: ['Identifique o tom do salmo: é louvor, lamento, ou ensinamento?', 'Como o salmista expressa sua confiança em Deus mesmo nas dificuldades?', 'Que versículo pode ser sua oração pessoal hoje?']
+                },
+                'Provérbios': {
+                    intro: `O livro de Provérbios é um tesouro de sabedoria prática para a vida cotidiana. Seus ensinos abrangem relacionamentos, trabalho, palavras, caráter e o temor a Deus como fundamento de tudo.`,
+                    pontos: ['O "temor do Senhor" é o princípio da sabedoria — o que isso significa praticamente?', 'Identifique um provérbio que fale diretamente à sua situação atual', 'Como esta sabedoria se aplica às suas decisões desta semana?']
+                },
+                'João': {
+                    intro: `O Evangelho de João foi escrito com um propósito claro: "para que creiais que Jesus é o Cristo, o Filho de Deus" (Jo 20:31). É o evangelho mais teológico, cheio de sinais, discursos e revelações sobre a natureza de Jesus.`,
+                    pontos: ['Os "Eu sou" de Jesus revelam sua identidade divina — qual aparece nesta passagem?', 'Como as pessoas respondem a Jesus? Com fé, ceticismo ou rejeição?', 'O que esta passagem revela sobre o amor de Deus pela humanidade?']
+                },
+                'Apocalipse': {
+                    intro: `Apocalipse é uma carta profética enviada às igrejas perseguidas. Seu objetivo é fortalecer a fé revelando que Cristo é Senhor da história, e que a vitória final pertence aos fiéis.`,
+                    pontos: ['Qual imagem ou símbolo mais chama sua atenção? O que ele comunica?', 'Como esta visão fortaleceria uma comunidade cristã perseguida?', 'Qual promessa de Cristo nesta passagem você pode guardar no coração?']
+                }
+            };
+
+            const baseGuide = guide || genericGuides[bookName] || {
+                intro: `Este é um momento precioso de encontro com a Palavra de Deus. A leitura de <em>${esc(reading)}</em> faz parte de sua jornada de 365 dias através da Bíblia completa. Abra seu coração para receber o que Deus quer falar a você hoje.`,
+                pontos: [
+                    'Leia o texto com calma, sem pressa, permitindo que as palavras se assentem',
+                    'Que versículo ou pensamento mais chamou sua atenção? Por quê?',
+                    'Como esta passagem se conecta com sua vida, seus relacionamentos ou sua fé hoje?',
+                    'Termine com uma breve oração respondendo ao que você leu'
+                ]
+            };
+
+            return `
+    <div class="reader-section">
+      <div class="reader-section-title">${guide ? guide.title : esc(reading)}</div>
+      <p class="reader-paragraph">${baseGuide.intro}</p>
+    </div>
+    <div class="reader-section">
+      <div class="reader-section-title" style="font-size:20px">Pontos para Reflexão</div>
+      ${baseGuide.pontos.map((p, i) => `
+        <div style="display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--dourado-claro);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--dourado);">${i + 1}</div>
+          <p class="reader-paragraph" style="margin:0;padding-top:4px;">${esc(p)}</p>
+        </div>`).join('')}
+    </div>
+    <div class="reader-section">
+      <div class="reader-section-title" style="font-size:20px">Onde Ler</div>
+      <p class="reader-paragraph">Para ler o texto completo de <strong>${esc(reading)}</strong>, você pode usar:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+        ${[
+                    { n: 'YouVersion', u: 'https://www.bible.com/pt' },
+                    { n: 'BibleGateway', u: 'https://www.biblegateway.com' },
+                    { n: 'A Bíblia App', u: 'https://www.bible.com/pt' },
+                ].map(b => `<a href="${b.u}" target="_blank" rel="noopener" style="padding:8px 16px;border:1.5px solid var(--creme-escuro);border-radius:8px;font-size:13px;font-weight:700;color:var(--verde);text-decoration:none;background:var(--branco);transition:all .2s;" onmouseover="this.style.borderColor='var(--verde)'" onmouseout="this.style.borderColor='var(--creme-escuro)'">${b.n}</a>`).join('')}
+      </div>
+    </div>`;
+        }
+
+        // ===== DATA MANAGEMENT =====
+        function exportData() {
+            const data = {
+                version: 1,
+                exportDate: new Date().toISOString(),
+                oracoes,
+                bibleProgress,
+                subChecks
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `caminhar-com-fe-backup-${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!confirm('Isso irá substituir todos os dados atuais. Deseja continuar?')) return;
+                    if (Array.isArray(data.oracoes)) { oracoes = data.oracoes; setSt('oracoes', oracoes); }
+                    if (Array.isArray(data.bibleProgress)) { bibleProgress = data.bibleProgress; setSt('bibleProgress', bibleProgress); }
+                    if (data.subChecks && typeof data.subChecks === 'object') { subChecks = data.subChecks; setSt('subChecks', subChecks); }
+                    renderOracoes();
+                    renderBible();
+                    alert('Dados importados com sucesso!');
+                } catch (err) {
+                    alert('Erro ao importar: arquivo inválido ou corrompido.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function confirmReset() {
+            document.getElementById('modal-reset').classList.add('open');
+        }
+
+        function resetAll() {
+            oracoes = []; bibleProgress = []; subChecks = {};
+            setSt('oracoes', oracoes);
+            setSt('bibleProgress', bibleProgress);
+            setSt('subChecks', subChecks);
+            closeModal('reset');
+            renderOracoes();
+            renderBible();
+        }
+
+        // ===== UTILS =====
+        function esc(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+
+        // ===== INIT =====
+        renderOracoes();
+    </script>
+</body>
+
+</html>
